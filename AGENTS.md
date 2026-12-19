@@ -2,6 +2,13 @@
 
 Instructions for AI coding agents working in the `johnbuhay/skills` repository.
 
+## Session Initialization
+
+- Read `handoff.md` when starting work in this repository.
+- Review the available skills under `.agents/skills/`.
+- Read each relevant `SKILL.md` before analyzing, reviewing, planning, or modifying its domain.
+- For a comprehensive project assessment, read all repository-local skills.
+
 ## Project Purpose & Architecture
 
 `johnbuhay/skills` is a static SvelteKit web directory that showcases reusable AI agent skills published by [`johnbuhay/agent-skills`](https://github.com/johnbuhay/agent-skills).
@@ -18,7 +25,7 @@ johnbuhay/skills/
 │   └── deploy-site.yml              # CI/CD pipeline for GitHub Pages + cross-repo dispatch
 ├── scripts/
 │   └── sync-from-discovery.ts       # Build-time fetcher for index.json & release .md artifacts
-├── skills/                          # Project-local agent skills for maintaining this repo
+├── .agents/skills/                  # Project-local agent skills for maintaining this repo
 │   ├── boricua-retro-ui/SKILL.md
 │   ├── discovery-index-sync/SKILL.md
 │   └── sveltekit-gh-pages/SKILL.md
@@ -55,7 +62,7 @@ johnbuhay/skills/
 
 ## Available Project Skills
 
-Load the relevant skill from `skills/<name>/SKILL.md` before modifying its domain:
+Each skill lives at `.agents/skills/<name>/SKILL.md` and covers the following topics.
 
 - **`boricua-retro-ui`**: Editing CSS tokens, typography, layout components, or light/dark theme behavior.
 - **`discovery-index-sync`**: Updating `scripts/sync-from-discovery.ts`, parsing `index.json` schemas, or modifying skill metadata extraction.
