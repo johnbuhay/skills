@@ -6,7 +6,7 @@
   "scripts": {
     "sync:skills": "node --experimental-strip-types scripts/sync-from-discovery.ts",
     "dev": "npm run sync:skills && vite dev",
-    "build": "npm run sync:skills && vite build",
+    "build": "npm run sync:skills && svelte-kit sync && vite build",
     "preview": "vite preview"
   },
   "devDependencies": {
