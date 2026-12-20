@@ -22,8 +22,7 @@
   let search: HTMLInputElement;
   let timer: ReturnType<typeof setTimeout>;
   const supportedAgents = [
-    'Claude Code', 'Cursor', 'Codex', 'GitHub Copilot',
-    'Windsurf', 'Gemini CLI', 'Cline', 'Zed'
+    'Claude Code', 'Cursor', 'Codex', 'GitHub Copilot'
   ];
 
   let filteredSkills = $derived(
