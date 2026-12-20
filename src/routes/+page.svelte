@@ -121,15 +121,16 @@
 
   <header>
     <div class="container nav-inner">
-      <div class="brand mono"><span>//</span> JOHNBUHAY.SKILLS</div>
-      <div class="nav-links mono">
-        <a href="#directory">Skills</a>
+      <a class="brand" href="https://johnbuhay.github.io/"><span aria-hidden="true"></span>johnbuhay</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#directory" aria-current="page">Skills</a>
+        <a href="https://johnbuhay.github.io/">Portfolio</a>
         <a href="https://github.com/johnbuhay/skills" target="_blank" rel="noopener">GitHub</a>
         <button class="rocker-switch" onclick={cycleTheme} aria-label={'Change theme, current mode: ' + theme}>
           <span class="led-dot"></span>
           <span id="themeLabel">SYS:{theme.toUpperCase()}</span>
         </button>
-      </div>
+      </nav>
     </div>
   </header>
 
