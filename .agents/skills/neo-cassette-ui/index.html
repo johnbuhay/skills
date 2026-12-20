@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JOHNBUHAY.SKILLS // Open Agent Skills Directory</title>
+  <style>
+    /* =========================================
+       1. DESIGN TOKENS (LIGHT & DARK MODES)
+       ========================================= */
+    :root {
+      --bg-canvas: #FFFFFF;
+      --bg-surface: #F4F4F6;
+      --bg-surface-hover: #ECECF0;
+      --border-subtle: #E2E2E8;
+      --border-strong: #16161A;
+
+      --text-primary: #0D0D0F;
+      --text-secondary: #52525B;
+      --text-muted: #71717A;
+
+      --accent-teal: #00A896;
+      --accent-teal-dim: rgba(0, 168, 150, 0.12);
+      --accent-purple: #7B2CBF;
+      --accent-purple-dim: rgba(123, 44, 191, 0.1);
+      --accent-pink: #E60067;
+      --accent-pink-dim: rgba(230, 0, 103, 0.1);
+
+      --btn-shadow: 3px 3px 0px #0D0D0F;
+      --modal-shadow: 8px 8px 0px #0D0D0F;
+      --hero-glow: radial-gradient(circle at 50% 0%, rgba(123, 44, 191, 0.08) 0%, transparent 65%);
+      --scanline-opacity: 0.015;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0D0D0F;
+      --bg-surface: #16161A;
+      --bg-surface-hover: #1E1E24;
+      --border-subtle: #27272E;
+      --border-strong: #3F3F46;
+
+      --text-primary: #FAFAFA;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+
+      --accent-teal: #00F0D0;
+      --accent-teal-dim: rgba(0, 240, 208, 0.1);
+      --accent-purple: #9D4EDD;
+      --accent-purple-dim: rgba(157, 78, 221, 0.14);
+      --accent-pink: #FF2A85;
+      --accent-pink-dim: rgba(255, 42, 133, 0.14);
+
+      --btn-shadow: 0 0 14px rgba(0, 240, 208, 0.18);
+      --modal-shadow: 0 0 40px rgba(0, 240, 208, 0.12), 0 24px 48px rgba(0, 0, 0, 0.85);
+      --hero-glow: radial-gradient(circle at 50% 0%, rgba(157, 78, 221, 0.18) 0%, transparent 65%);
+      --scanline-opacity: 0.035;
+    }
+
+    /* =========================================
+       2. BASE & TYPOGRAPHY
+       ========================================= */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand, .skill-name {
+      letter-spacing: -0.025em;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =========================================
+       3. MICRO-INTERACTION SNIPPETS
+       ========================================= */
+    /* A. Blinking Terminal Block Cursor */
+    @keyframes cursor-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cli-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background-color: var(--accent-teal);
+      vertical-align: middle;
+      margin-left: 6px;
+      animation: cursor-blink 1.1s infinite;
+    }
+
+    /* B. Tactile Mechanical Push-Button */
+    .btn-mechanical {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 7px 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-mechanical:hover {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+      box-shadow: var(--btn-shadow);
+    }
+    .btn-mechanical:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+    .btn-mechanical.is-copied {
+      border-color: var(--accent-pink);
+      color: var(--accent-pink);
+    }
+
+    /* C. 1980s Stereo Rocker Switch (Theme Toggle) */
+    .rocker-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 10px;
+      cursor: pointer;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-secondary);
+      transition: border-color 0.15s ease;
+    }
+    .rocker-switch:hover {
+      border-color: var(--border-strong);
+    }
+    .led-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-pink);
+      box-shadow: 0 0 6px var(--accent-pink);
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    [data-theme="dark"] .led-dot {
+      background-color: var(--accent-teal);
+      box-shadow: 0 0 8px var(--accent-teal);
+    }
+
+    /* D. Subtle CRT Scanline Texture */
+    .crt-panel {
+      position: relative;
+      overflow: hidden;
+    }
+    .crt-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        var(--text-primary) 3px
+      );
+      opacity: var(--scanline-opacity);
+      pointer-events: none;
+    }
+
+    /* E. Leaderboard Row Laser Highlight */
+    .skill-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto auto;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      border-left: 2px solid transparent;
+      transition: background-color 0.12s ease, border-left-color 0.12s ease;
+      cursor: pointer;
+    }
+    .skill-row:last-child {
+      border-bottom: none;
+    }
+    .skill-row:hover {
+      background-color: var(--bg-surface-hover);
+      border-left-color: var(--accent-teal);
+    }
+
+    /* =========================================
+       4. LAYOUT & COMPONENTS
+       ========================================= */
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 0;
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand span { color: var(--accent-teal); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--accent-teal); }
+
+    /* Hero Section */
+    .hero {
+      background: var(--hero-glow);
+      padding: 44px 0 36px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .ascii-art {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: clamp(6px, 1.15vw, 10px);
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .hero-sub {
+      color: var(--text-secondary);
+      max-width: 600px;
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    /* CLI Tape-Deck Box */
+    .cli-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 11px 14px;
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+    .cli-command {
+      font-size: 13px;
+      color: var(--text-primary);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .cli-prompt { color: var(--accent-teal); margin-right: 8px; font-weight: 700; }
+
+    /* Agent Compatibility Strip */
+    .agents-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .agent-pill {
+      padding: 3px 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+    .agent-pill:hover {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+    }
+
+    /* Controls & Search Bar */
+    .controls {
+      padding: 28px 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .search-input {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      padding: 9px 14px;
+      width: 100%;
+      max-width: 340px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .search-input:focus {
+      border-color: var(--accent-pink);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      padding: 7px 12px;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .tab-btn.active {
+      background: var(--accent-teal-dim);
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+      font-weight: 700;
+    }
+
+    /* Directory Table */
+    .directory-card {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      margin-bottom: 48px;
+    }
+    .directory-header {
+      display: grid;
+      grid-template-columns: 44px 1fr auto auto;
+      gap: 16px;
+      padding: 10px 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+    .skill-rank {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .skill-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .skill-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-hot {
+      font-size: 10px;
+      padding: 1px 6px;
+      background: var(--accent-pink-dim);
+      color: var(--accent-pink);
+      border: 1px solid var(--accent-pink);
+    }
+    .badge-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      background: var(--accent-purple-dim);
+      color: var(--accent-purple);
+    }
+    .skill-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================
+       5. SKILL DETAIL MODAL (INSPECTOR)
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-window {
+      width: 100%;
+      max-width: 740px;
+      max-height: 88vh;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--modal-shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-titlebar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 12px;
+    }
+    .modal-titlebar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--accent-pink);
+      display: inline-block;
+    }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .modal-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      padding: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+    }
+    .meta-label {
+      color: var(--text-muted);
+      font-size: 10px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .modal-split {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 16px;
+    }
+    .file-tree {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 12px;
+      font-size: 12px;
+    }
+    .file-tree-header {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .file-item {
+      padding: 4px 6px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .file-item.active-file {
+      background: var(--accent-teal-dim);
+      color: var(--accent-teal);
+      font-weight: 700;
+    }
+    .markdown-preview {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 16px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 24px 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .directory-header, .skill-row {
+        grid-template-columns: 32px 1fr auto;
+      }
+      .hide-mobile { display: none; }
+      .modal-split { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <div class="brand mono"><span>//</span> JOHNBUHAY.SKILLS</div>
+      <div class="nav-links mono">
+        <a href="#directory">Skills</a>
+        <a href="https://github.com/johnbuhay/skills" target="_blank" rel="noopener">GitHub</a>
+        <button class="rocker-switch" id="themeToggle" aria-label="Toggle color theme">
+          <span class="led-dot"></span>
+          <span id="themeLabel">SYS:DARK</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero crt-panel">
+    <div class="container">
+      <pre class="ascii-art" aria-label="JOHNBUHAY SKILLS">     ██╗ ██████╗ ██╗  ██╗███╗   ██╗██████╗ ██╗   ██╗██╗  ██╗ █████╗ ██╗   ██╗
+     ██║██╔═══██╗██║  ██║████╗  ██║██╔══██╗██║   ██║██║  ██║██╔══██╗╚██╗ ██╔╝
+     ██║██║   ██║███████║██╔██╗ ██║██████╔╝██║   ██║███████║███████║ ╚████╔╝ 
+██   ██║██║   ██║██╔══██║██║╚██╗██║██╔══██╗██║   ██║██╔══██║██╔══██║  ╚██╔╝  
+╚█████╔╝╚██████╔╝██║  ██║██║ ╚████║██████╔╝╚██████╔╝██║  ██║██║  ██║   ██║   
+ ╚════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   </pre>
+      <p class="hero-sub">
+        Personal open-source procedural capabilities for AI coding agents. Built by <strong>@johnbuhay</strong> for deterministic workflows, crisp UI architecture, and zero-bloat execution.
+      </p>
+
+      <div class="cli-box">
+        <div class="cli-command mono">
+          <span class="cli-prompt">$</span>npx skills add johnbuhay/skills<span class="cli-cursor"></span>
+        </div>
+        <button class="btn-mechanical" onclick="copyText('npx skills add johnbuhay/skills', this, event)">Copy</button>
+      </div>
+
+      <div class="agents-strip mono">
+        <span>COMPATIBLE WITH:</span>
+        <span class="agent-pill">Claude Code</span>
+        <span class="agent-pill">Cursor</span>
+        <span class="agent-pill">Codex</span>
+        <span class="agent-pill">Gemini CLI</span>
+        <span class="agent-pill">Windsurf</span>
+        <span class="agent-pill">VS Code</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="directory">
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search skills... (press /)" />
+      <div class="filter-tabs" role="tablist">
+        <button class="tab-btn active" data-filter="all">All (4)</button>
+        <button class="tab-btn" data-filter="Frontend">Frontend</button>
+        <button class="tab-btn" data-filter="Workflow">Workflow</button>
+      </div>
+    </div>
+
+    <div class="directory-card" id="skillsList">
+      <div class="directory-header mono">
+        <div>#</div>
+        <div>Skill / Click row to inspect</div>
+        <div class="hide-mobile">Category</div>
+        <div>Install</div>
+      </div>
+      <!-- Rows populated dynamically from SKILLS_DATA -->
+    </div>
+  </main>
+
+  <footer class="container mono">
+    <div>VER 1.0.84 // MIT LICENSE</div>
+    <div>OPEN SOURCE BY @JOHNBUHAY</div>
+  </footer>
+
+  <!-- SKILL DETAIL MODAL -->
+  <div class="modal-backdrop" id="skillModal" role="dialog" aria-modal="true" aria-labelledby="modalSkillTitle">
+    <div class="modal-window crt-panel">
+      <div class="modal-titlebar mono">
+        <div class="modal-titlebar-left">
+          <span class="modal-dot"></span>
+          <span id="modalSkillTitle">SKILL.MD // INSPECTOR</span>
+        </div>
+        <button class="btn-mechanical" id="closeModalBtn">ESC / CLOSE</button>
+      </div>
+      <div class="modal-body">
+        <div class="cli-box" style="max-width: 100%; margin-bottom: 0;">
+          <div class="cli-command mono">
+            <span class="cli-prompt">$</span><span id="modalCliCmd">npx skills add johnbuhay/skills</span>
+          </div>
+          <button class="btn-mechanical" id="modalCopyBtn">Copy CLI</button>
+        </div>
+
+        <div class="modal-meta-grid mono">
+          <div>
+            <span class="meta-label">Repository</span>
+            <span>johnbuhay/skills</span>
+          </div>
+          <div>
+            <span class="meta-label">Category</span>
+            <span id="modalCategory" style="color: var(--accent-purple);">Frontend</span>
+          </div>
+          <div>
+            <span class="meta-label">Version</span>
+            <span id="modalVersion">v1.2.0</span>
+          </div>
+          <div>
+            <span class="meta-label">License</span>
+            <span>MIT</span>
+          </div>
+        </div>
+
+        <div class="modal-split">
+          <div class="file-tree mono">
+            <div class="file-tree-header">Package Contents</div>
+            <div id="modalFileList"></div>
+          </div>
+          <div>
+            <div class="mono" style="font-size: 11px; color: var(--text-muted); margin-bottom: 6px;">SKILL.MD PREVIEW</div>
+            <pre class="markdown-preview mono" id="modalMarkdown"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================
+    // 1. SKILL REGISTRY DATA (EDIT YOUR SKILLS HERE)
+    // =========================================
+    const SKILLS_DATA = [
+      {
+        rank: "01",
+        id: "neo-cassette-ui",
+        name: "neo-cassette-ui",
+        hot: true,
+        category: "Frontend",
+        version: "v1.4.0",
+        description: "1980s tactile dark/light design tokens, CRT micro-interactions, and high-density grids.",
+        cli: "npx skills add johnbuhay/skills --skill neo-cassette-ui",
+        files: ["SKILL.md", "tokens.css", "micro-interactions.css"],
+        markdown: `---
+name: neo-cassette-ui
+description: 1980s tactile dark/light design system with electric teal, hot pink, and neon purple accents.
+---
+
+# Neo-Cassette Minimalism
+
+## Core Rules
+- Keep 75%+ of the viewport in flat neutrals (#0D0D0F dark / #FFFFFF light).
+- Reserve Electric Teal (#00F0D0) for active focus states and CLI prompts.
+- Reserve Hot Pink (#FF2A85) for primary CTAs and critical badges.
+- Pair geometric headings with tabular monospace metadata.`
+      },
+      {
+        rank: "02",
+        id: "spec-to-pr",
+        name: "spec-to-pr",
+        hot: false,
+        category: "Workflow",
+        version: "v2.1.0",
+        description: "Converts rough feature notes into deterministic implementation plans and atomic commits.",
+        cli: "npx skills add johnbuhay/skills --skill spec-to-pr",
+        files: ["SKILL.md", "templates/PLAN.md", "scripts/verify-diff.sh"],
+        markdown: `---
+name: spec-to-pr
+description: Structured planning and atomic execution workflow for feature branches.
+---
+
+# Spec-to-PR Execution Protocol
+
+## Workflow Phases
+1. **Audit:** Read target files before proposing edits.
+2. **Plan:** Output a numbered checklist of file changes and edge cases.
+3. **Execute:** Implement changes in small, testable increments.
+4. **Verify:** Run typecheck and unit tests before summarizing.`
+      },
+      {
+        rank: "03",
+        id: "strict-react-patterns",
+        name: "strict-react-patterns",
+        hot: false,
+        category: "Frontend",
+        version: "v1.1.2",
+        description: "Zero-any TypeScript patterns, accessible primitives, and explicit state machines.",
+        cli: "npx skills add johnbuhay/skills --skill strict-react-patterns",
+        files: ["SKILL.md", "examples/state-reducer.tsx"],
+        markdown: `---
+name: strict-react-patterns
+description: Type-safe component composition and predictable state management for React.
+---
+
+# Strict React Patterns
+
+## Guardrails
+- Never use \`any\` or non-null assertions (\`!\`).
+- Model async UI states as discriminated unions (\`idle | loading | success | error\`).
+- Keep side effects isolated inside custom hooks with explicit cleanup.`
+      },
+      {
+        rank: "04",
+        id: "playwright-smoke-audit",
+        name: "playwright-smoke-audit",
+        hot: false,
+        category: "Workflow",
+        version: "v1.0.5",
+        description: "Automated visual regression and contrast checks across dark and light themes.",
+        cli: "npx skills add johnbuhay/skills --skill playwright-smoke-audit",
+        files: ["SKILL.md", "scripts/audit-themes.spec.ts"],
+        markdown: `---
+name: playwright-smoke-audit
+description: Automated dual-theme visual verification using Playwright.
+---
+
+# Playwright Dual-Theme Smoke Audit
+
+## Checks
+- Verify zero console errors on initial load.
+- Toggle \`[data-theme="dark"]\` and \`[data-theme="light"]\` and capture full-page screenshots.
+- Assert keyboard focus visibility on all interactive buttons and modals.`
+      }
+    ];
+
+    // =========================================
+    // 2. RENDER DIRECTORY ROWS
+    // =========================================
+    const skillsListEl = document.getElementById('skillsList');
+
+    function renderRows(items) {
+      const header = skillsListEl.querySelector('.directory-header');
+      skillsListEl.innerHTML = '';
+      skillsListEl.appendChild(header);
+
+      if (items.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'mono';
+        empty.style.cssText = 'padding: 28px 16px; color: var(--text-muted); font-size: 13px; text-align: center;';
+        empty.textContent = 'NO MATCHING SKILLS FOUND // TRY ANOTHER QUERY';
+        skillsListEl.appendChild(empty);
+        return;
+      }
+
+      items.forEach(skill => {
+        const row = document.createElement('div');
+        row.className = 'skill-row';
+        row.innerHTML = `
+          <div class="skill-rank mono">${skill.rank}</div>
+          <div class="skill-title-wrap">
+            <div class="skill-name">
+              <span>${skill.name}</span>
+              ${skill.hot ? '<span class="badge-hot mono">HOT</span>' : ''}
+            </div>
+            <div class="skill-desc">${skill.description}</div>
+          </div>
+          <div class="hide-mobile"><span class="badge-tag mono">${skill.category}</span></div>
+          <div>
+            <button class="btn-mechanical" type="button">Copy CLI</button>
+          </div>
+        `;
+
+        const copyBtn = row.querySelector('button');
+        copyBtn.addEventListener('click', (e) => {
+          copyText(skill.cli, copyBtn, e);
+        });
+
+        row.addEventListener('click', () => openSkillModal(skill));
+        skillsListEl.appendChild(row);
+      });
+    }
+
+    renderRows(SKILLS_DATA);
+
+    // =========================================
+    // 3. SKILL DETAIL MODAL LOGIC
+    // =========================================
+    const modal = document.getElementById('skillModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalCopyBtn = document.getElementById('modalCopyBtn');
+    let currentModalCli = '';
+
+    function openSkillModal(skill) {
+      document.getElementById('modalSkillTitle').textContent = `${skill.name.toUpperCase()} // SKILL.MD`;
+      document.getElementById('modalCliCmd').textContent = skill.cli;
+      document.getElementById('modalCategory').textContent = skill.category;
+      document.getElementById('modalVersion').textContent = skill.version;
+      document.getElementById('modalMarkdown').textContent = skill.markdown;
+      currentModalCli = skill.cli;
+
+      const fileListEl = document.getElementById('modalFileList');
+      fileListEl.innerHTML = skill.files.map((file, idx) => `
+        <div class="file-item ${idx === 0 ? 'active-file' : ''}">
+          <span>${idx === 0 ? '▸' : '·'}</span>
+          <span>${file}</span>
+        </div>
+      `).join('');
+
+      modal.classList.add('open');
+    }
+
+    function closeSkillModal() {
+      modal.classList.remove('open');
+    }
+
+    closeModalBtn.addEventListener('click', closeSkillModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeSkillModal();
+    });
+    modalCopyBtn.addEventListener('click', (e) => {
+      copyText(currentModalCli, modalCopyBtn, e);
+    });
+
+    // =========================================
+    // 4. THEME TOGGLE, COPY & FILTERING
+    // =========================================
+    const html = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+
+    toggleBtn.addEventListener('click', () => {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      const nextTheme = isDark ? 'light' : 'dark';
+      html.setAttribute('data-theme', nextTheme);
+      themeLabel.textContent = nextTheme === 'dark' ? 'SYS:DARK' : 'SYS:LIGHT';
+    });
+
+    function copyText(text, btn, event) {
+      if (event) event.stopPropagation();
+      navigator.clipboard.writeText(text);
+      const original = btn.textContent;
+      btn.textContent = 'COPIED!';
+      btn.classList.add('is-copied');
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('is-copied');
+      }, 1400);
+    }
+
+    const searchInput = document.getElementById('searchInput');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    let activeCategory = 'all';
+
+    function filterSkills() {
+      const query = searchInput.value.toLowerCase().trim();
+      const filtered = SKILLS_DATA.filter(skill => {
+        const matchesCat = activeCategory === 'all' || skill.category === activeCategory;
+        const matchesText =
+          skill.name.toLowerCase().includes(query) ||
+          skill.description.toLowerCase().includes(query) ||
+          skill.category.toLowerCase().includes(query);
+        return matchesCat && matchesText;
+      });
+      renderRows(filtered);
+    }
+
+    searchInput.addEventListener('input', filterSkills);
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.filter;
+        filterSkills();
+      });
+    });
+
+    // Keyboard shortcuts: '/' focuses search, 'Escape' closes modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== searchInput && !modal.classList.contains('open')) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === 'Escape' && modal.classList.contains('open')) {
+        closeSkillModal();
+      }
+    });
+  </script>
+</body>
+</html>
