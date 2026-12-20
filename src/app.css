@@ -9,6 +9,7 @@
   --text-secondary: #52525B;
   --text-muted: #71717A;
 
+  --accent-lime: #467300;
   --accent-teal: #00A896;
   --accent-teal-dim: rgba(0, 168, 150, 0.12);
   --accent-purple: #7B2CBF;
@@ -33,6 +34,7 @@
   --text-secondary: #A1A1AA;
   --text-muted: #71717A;
 
+  --accent-lime: #B4FF39;
   --accent-teal: #00F0D0;
   --accent-teal-dim: rgba(0, 240, 208, 0.1);
   --accent-purple: #9D4EDD;
@@ -235,17 +237,41 @@ header {
 /* Hero Section */
 .hero {
   background: var(--hero-glow);
-  padding: 44px 0 36px;
+  padding: 18px 0 26px;
   border-bottom: 1px solid var(--border-subtle);
 }
-.ascii-art {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: clamp(6px, 1.15vw, 10px);
-  line-height: 1.15;
-  color: var(--text-primary);
-  margin-bottom: 20px;
-  white-space: pre;
-  overflow-x: auto;
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent-teal);
+  mask: url("./lib/archive-plan.svg") center / auto 100% no-repeat,
+        linear-gradient(to right, transparent, black 10%, #0003 32%, black 57%, black 90%, transparent);
+  mask-composite: intersect;
+  opacity: .17;
+  pointer-events: none;
+}
+.hero .container { position: relative; }
+.archive-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 51fr) minmax(0, 49fr);
+  column-gap: 28px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.archive-copy { padding: 24px 0; }
+.archive-label { font-size: 12px; letter-spacing: .08em; color: var(--accent-teal); }
+.hero h1 { font-size: clamp(44px, 6vw, 70px); line-height: 1.06; margin: 14px 0; letter-spacing: -.06em; }
+.hero h1 span, .hero .cli-prompt { color: var(--accent-lime); }
+.hero .cli-cursor { background: var(--accent-lime); }
+.hero .cli-box { margin-bottom: 0; }
+.archivist { aspect-ratio: 4 / 3; display: grid; align-items: center; }
+.archivist img { width: 100%; display: block; }
+@media (max-width: 760px) {
+  .archive-intro { grid-template-columns: 1fr; }
+  .archivist { width: min(86%, 340px); margin: auto; }
+  .archive-copy { padding: 12px 0 4px; }
+  .hero::before { mask-size: auto 55%, 100% 100%; mask-position: center top; }
 }
 .hero-sub {
   color: var(--text-secondary);
@@ -522,12 +548,6 @@ footer.container {
 a { color: var(--text-secondary); text-decoration: none; }
 a:hover { color: var(--accent-teal); }
 :focus-visible { outline: 2px solid var(--accent-pink); outline-offset: 3px; }
-.ascii-art {
-  display: block;
-  font-size: min(1.8vw, 10px);
-  font-weight: 400;
-  letter-spacing: 0;
-}
 .skill-row { position: relative; }
 .skill-name {
   border: none;

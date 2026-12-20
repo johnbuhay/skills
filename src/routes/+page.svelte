@@ -1,4 +1,5 @@
 <script lang="ts">
+  import archivist from "$lib/archivist.png";
   import MarkdownIt from "markdown-it";
   import { onMount } from 'svelte';
   import skillsData from '$lib/data/skills.json';
@@ -136,14 +137,15 @@
 
   <section class="hero crt-panel">
     <div class="container">
-      <h1 aria-label="John Buhay skills"><span class="ascii-art" aria-hidden="true">{`     ██╗ ██████╗ ██╗  ██╗███╗   ██╗██████╗ ██╗   ██╗██╗  ██╗ █████╗ ██╗   ██╗
-     ██║██╔═══██╗██║  ██║████╗  ██║██╔══██╗██║   ██║██║  ██║██╔══██╗╚██╗ ██╔╝
-     ██║██║   ██║███████║██╔██╗ ██║██████╔╝██║   ██║███████║███████║ ╚████╔╝
-██   ██║██║   ██║██╔══██║██║╚██╗██║██╔══██╗██║   ██║██╔══██║██╔══██║  ╚██╔╝
-╚█████╔╝╚██████╔╝██║  ██║██║ ╚████║██████╔╝╚██████╔╝██║  ██║██║  ██║   ██║
- ╚════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   `}</span></h1>
-      <p class="hero-sub">Open-source skills for AI coding agents by <strong>@johnbuhay</strong>.<br />Design APIs, write technical RFCs, and communicate clearly.</p>
-      {@render terminal(install, 'global')}
+      <div class="archive-intro">
+        <div class="archive-copy">
+          <div class="archive-label mono">JOHNBUHAY / AI AGENTS</div>
+          <h1>Agent skills<span>.</span></h1>
+          <p class="hero-sub">Reusable skills for AI coding agents. Design APIs, write technical RFCs, and communicate clearly.</p>
+          {@render terminal(install, 'global')}
+        </div>
+        <div class="archivist"><img src={archivist} alt="The Archivist, a black and tan cocker spaniel in a red vest, at an iMac G4 showing a green hoverboard schematic. An iPod plays Johnny B. Goode by Chuck Berry beside two CDs." /></div>
+      </div>
       <div class="agents-strip mono">
         <span>COMPATIBLE WITH:</span>
         {#each supportedAgents as agent}<span class="agent-pill">{agent}</span>{/each}

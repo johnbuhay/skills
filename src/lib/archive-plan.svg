@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="460" viewBox="0 0 1340 460" fill="none" stroke="white" stroke-width="1">
+  <defs>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path opacity=".35" d="M44 0H0V44"/>
+      <path d="M0 5V0H5M39 0H44V5M0 39V44H5"/>
+    </pattern>
+    <g id="folder"><path d="M0 0h12l4 5h17v18H0ZM0 8h33"/></g>
+    <g id="file"><path d="M0 0h10l6 6v16H0ZM10 0v6h6M4 11h8m-8 5h8"/></g>
+    <g id="tree">
+      <use href="#folder"/>
+      <path d="M16 23v126h28M16 60h28M16 105h28"/>
+      <use href="#file" x="44" y="49"/><use href="#folder" x="44" y="94"/>
+      <use href="#file" x="44" y="138"/>
+      <path d="M60 117v10h57v38h24" stroke-dasharray="3 4"/>
+      <circle cx="145" cy="165" r="4"/>
+    </g>
+    <g id="disk">
+      <path d="M0 0h118l17 17v118H0ZM22 0v50h91V0M45 0v47h66V0M90 7h12v33H90ZM15 134V62h105v72M22 81h90M22 98h90M22 115h90"/>
+      <path d="M-15 -9v155M-23 0H-6M-23 135H-6M-9 -16h155M0 -24V-7M135 -24V-7"/>
+    </g>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#grid)" stroke="none"/>
+  <use href="#tree" x="45" y="45"/><use href="#tree" x="696" y="18"/>
+  <use href="#tree" x="1194" y="220"/>
+  <use href="#disk" transform="translate(38 324) scale(.85)"/>
+  <use href="#disk" transform="translate(1160 44) scale(.9)"/>
+  <path stroke-dasharray="3 6" d="M78 60H290l70 70h198l89 -89h46M60 194v61h113l84 84h290l62 62h248M841 183h180l98 -98h37M1194 236h-106l-94 94H722l-85 -85H400"/>
+  <g fill="white" stroke="none" font-family="monospace" font-size="11" letter-spacing="1">
+    <text x="115" y="109">SKILL.md</text><text x="135" y="155">scripts/</text>
+    <text x="744" y="34">skills/</text><text x="766" y="81">SKILL.md</text>
+    <text x="1174" y="190">3.5″ / 1.44 MB</text><text x="1240" y="238">refs/</text>
+  </g>
+</svg>
