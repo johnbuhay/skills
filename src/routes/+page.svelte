@@ -1,7 +1,7 @@
 <script lang="ts">
   import archivist from "$lib/archivist.png";
   import MarkdownIt from "markdown-it";
-  import { onMount } from 'svelte';
+  import { onDestroy } from 'svelte';
   import skillsData from '$lib/data/skills.json';
   import type { AgentSkill } from '../../scripts/sync-from-discovery';
 
@@ -9,7 +9,6 @@
   let searchQuery = $state('');
   let copiedId = $state<string | null>(null);
   let selectedSkill = $state<AgentSkill | null>(null);
-  let theme = $state<'auto' | 'light' | 'dark'>('dark');
 
   const markdown = new MarkdownIt({ html: false });
   const install = 'npx skills add johnbuhay/agent-skills';
@@ -39,29 +38,7 @@
     })
   );
 
-  onMount(() => {
-    const saved = localStorage.getItem('theme') as 'auto' | 'light' | 'dark' | null;
-    const system = window.matchMedia('(prefers-color-scheme: dark)');
-    function followSystem() {
-      if (theme === 'auto') applyTheme('auto');
-    }
-    if (saved) applyTheme(saved);
-    system.addEventListener('change', followSystem);
-    return () => {
-      clearTimeout(timer);
-      system.removeEventListener('change', followSystem);
-    };
-  });
-
-  function applyTheme(next: 'auto' | 'light' | 'dark') {
-    theme = next;
-    localStorage.setItem('theme', next);
-    if (next === 'auto') {
-      document.documentElement.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    } else {
-      document.documentElement.setAttribute('data-theme', next);
-    }
-  }
+  onDestroy(() => clearTimeout(timer));
 
   function openInspector(dialog: HTMLDialogElement) {
     dialog.showModal();
@@ -74,13 +51,6 @@
     const { clientX: x, clientY: y } = event;
     if (x < left || x > right || y < top || y > bottom) dialog.close();
   }
-
-  function cycleTheme() {
-    const order: Array<'auto' | 'light' | 'dark'> = ['auto', 'light', 'dark'];
-    const next = order[(order.indexOf(theme) + 1) % order.length];
-    applyTheme(next);
-  }
-
 
   async function copyCommand(cmd: string, id: string) {
     clearTimeout(timer);
@@ -118,22 +88,6 @@
     {@render copy(cmd, id)}
   </div>
 {/snippet}
-
-  <header>
-    <div class="container nav-inner">
-      <a class="brand" href="https://johnbuhay.github.io/"><span aria-hidden="true"></span>johnbuhay</a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="https://johnbuhay.github.io/">Portfolio</a>
-        <a href="#directory" aria-current="page">Skills</a>
-        <a href="https://johnbuhay.github.io/charts/">Charts</a>
-        <a href="https://github.com/johnbuhay/skills" target="_blank" rel="noopener">GitHub</a>
-        <button class="rocker-switch" onclick={cycleTheme} aria-label={'Change theme, current mode: ' + theme}>
-          <span class="led-dot"></span>
-          <span id="themeLabel">SYS:{theme.toUpperCase()}</span>
-        </button>
-      </nav>
-    </div>
-  </header>
 
   <section class="hero crt-panel">
     <div class="container">
@@ -186,6 +140,7 @@
 
 <footer class="container mono">
   <span>DISCOVERY SCHEMA // V0.2.0</span>
+  <a href="https://github.com/johnbuhay/skills">SITE SOURCE ↗</a>
   <a href="https://github.com/johnbuhay/agent-skills">OPEN SOURCE BY @JOHNBUHAY ↗</a>
 </footer>
 

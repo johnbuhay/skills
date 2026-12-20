@@ -62,7 +62,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, .brand, .skill-name {
+h1, h2, h3, .skill-name {
   letter-spacing: -0.025em;
 }
 
@@ -123,36 +123,6 @@ h1, h2, h3, .brand, .skill-name {
   color: var(--accent-pink);
 }
 
-/* C. 1980s Stereo Rocker Switch (Theme Toggle) */
-.rocker-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  padding: 5px 10px;
-  cursor: pointer;
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
-  color: var(--text-secondary);
-  transition: border-color 0.15s ease;
-}
-.rocker-switch:hover {
-  border-color: var(--border-strong);
-}
-.led-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--accent-pink);
-  box-shadow: 0 0 6px var(--accent-pink);
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
-}
-[data-theme="dark"] .led-dot {
-  background-color: var(--accent-teal);
-  box-shadow: 0 0 8px var(--accent-teal);
-}
-
 /* D. Subtle CRT Scanline Texture */
 .crt-panel {
   position: relative;
@@ -195,45 +165,6 @@ h1, h2, h3, .brand, .skill-name {
 /* =========================================
    4. LAYOUT & COMPONENTS
    ========================================= */
-header {
-  border-bottom: 1px solid var(--border-subtle);
-  padding: 14px 0;
-}
-.nav-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.brand {
-  font: 400 21px/1.2 Audiowide, sans-serif;
-  color: var(--text-primary);
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.brand span {
-  width: 7px;
-  height: 23px;
-  background: var(--accent-teal);
-  box-shadow: 10px 0 var(--accent-purple), 20px 0 var(--accent-pink);
-  transform: skew(-20deg);
-  margin: 0 22px 0 4px;
-}
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 26px;
-  font: 400 14px/1.6 Audiowide, sans-serif;
-  color: var(--text-secondary);
-}
-.nav-links a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.15s;
-}
-.nav-links [aria-current], .nav-links a:hover { color: var(--accent-teal); }
-
 /* Hero Section */
 .hero {
   background: var(--hero-glow);
@@ -580,9 +511,6 @@ a:hover { color: var(--accent-teal); }
 .markdown-preview pre { overflow: auto; }
 .markdown-preview a { text-decoration: underline; }
 @media (max-width: 680px) {
-  .nav-inner { flex-wrap: wrap; gap: 16px; position: relative; }
-  .nav-links .rocker-switch { position: absolute; top: 0; right: 20px; }
-  .nav-links { width: 100%; justify-content: space-between; gap: 6px; font-size: 12px; }
   .hero { padding: 30px 0; }
   .cli-command { font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
   .search-input { max-width: none; }
@@ -590,10 +518,6 @@ a:hover { color: var(--accent-teal); }
   .btn-mechanical, .tab-btn { padding: 8px; font-size: 11px; }
   .modal-body { padding: 12px; }
   .directory-header { font-size: 10px; }
-}
-@media (max-width: 380px) {
-  .nav-links { font-size: 11px; }
-  .rocker-switch { padding: 5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cli-cursor { animation: none; }

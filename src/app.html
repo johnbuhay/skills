@@ -10,9 +10,23 @@
       href="https://fonts.googleapis.com/css2?family=Audiowide&family=JetBrains+Mono:wght@400;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="%sveltekit.assets%/navigation.css" />
+    <script src="%sveltekit.assets%/navigation.js"></script>
     %sveltekit.head%
   </head>
   <body data-sveltekit-preload-data="hover">
+    <header class="site-bar">
+      <a class="wordmark" rel="external" href="/">johnbuhay</a>
+      <nav aria-label="Primary">
+        <a rel="external" href="/">Home</a>
+        <a rel="external" href="/about/">About</a>
+        <a rel="external" href="/projects/">Projects</a>
+        <a href="/skills/" aria-current="page">Skills</a>
+        <a rel="external" href="/charts/">Charts</a>
+        <a rel="external" href="/blog/">Blog</a>
+      </nav>
+      <button id="brand-theme" type="button" aria-label="Switch theme">SYS:DARK</button>
+    </header>
     <div style="display: contents">%sveltekit.body%</div>
   </body>
 </html>
