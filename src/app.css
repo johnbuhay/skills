@@ -560,7 +560,8 @@ a:hover { color: var(--accent-teal); }
 .markdown-preview pre { overflow: auto; }
 .markdown-preview a { text-decoration: underline; }
 @media (max-width: 680px) {
-  .nav-inner { flex-direction: column; gap: 16px; }
+  .nav-inner { flex-wrap: wrap; gap: 16px; position: relative; }
+  .nav-links .rocker-switch { position: absolute; top: 0; right: 20px; }
   .nav-links { width: 100%; justify-content: space-between; gap: 6px; font-size: 12px; }
   .hero { padding: 30px 0; }
   .cli-command { font-size: 12px; white-space: normal; overflow-wrap: anywhere; }

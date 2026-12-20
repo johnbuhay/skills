@@ -122,8 +122,9 @@
     <div class="container nav-inner">
       <a class="brand" href="https://johnbuhay.github.io/"><span aria-hidden="true"></span>johnbuhay</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#directory" aria-current="page">Skills</a>
         <a href="https://johnbuhay.github.io/">Portfolio</a>
+        <a href="#directory" aria-current="page">Skills</a>
+        <a href="https://johnbuhay.github.io/charts/">Charts</a>
         <a href="https://github.com/johnbuhay/skills" target="_blank" rel="noopener">GitHub</a>
         <button class="rocker-switch" onclick={cycleTheme} aria-label={'Change theme, current mode: ' + theme}>
           <span class="led-dot"></span>
