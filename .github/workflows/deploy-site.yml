@@ -1,12 +1,9 @@
 name: Deploy Skills Directory to GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      index_url:
-        description: 'Optional custom index.json release URL'
-        required: false
-        type: string
 
 permissions:
   contents: read
@@ -33,10 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Sync discovery index & build static SvelteKit site
+      - name: Build static SvelteKit site
         env:
           BASE_PATH: /skills
-          DISCOVERY_INDEX_URL: ${{ inputs.index_url }}
         run: npm run build
 
       - name: Upload GitHub Pages artifact

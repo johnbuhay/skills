@@ -1,6 +1,6 @@
 ---
 name: SvelteKit GitHub Pages
-description: Configure static SvelteKit prerendering, subpath routing, and cross-repository GitHub Actions deployments to GitHub Pages. Use when editing svelte.config.js, +layout.ts, or .github/workflows/deploy-site.yml.
+description: Configure static SvelteKit prerendering, subpath routing, and GitHub Actions deployments to GitHub Pages. Use when editing svelte.config.js, +layout.ts, or .github/workflows/deploy-site.yml.
 ---
 
 # SvelteKit GitHub Pages
@@ -18,13 +18,13 @@ Ensure `johnbuhay/skills` builds as a zero-server static bundle and deploys reli
    - Local development (`npm run dev`) runs at `/` (`BASE_PATH` unset), while CI sets `BASE_PATH: /skills`.
    - If adding internal links or static assets in `static/`, prefix them with `base` imported from `$app/paths`.
 
-## CI/CD & Cross-Repository Triggers
+## CI/CD Triggers
 
-`.github/workflows/deploy-site.yml` supports four triggers:
-1. **`push` to `main`:** Deploys site code or styling updates.
-2. **`repository_dispatch` (`types: [skills-released]`):** Receives `github.event.client_payload.index_url` from `johnbuhay/agent-skills` when a new skill release is published.
-3. **`schedule` (`0 6 * * *`):** Daily fallback sync.
-4. **`workflow_dispatch`:** Manual rebuilds with an optional `index_url` input.
+`.github/workflows/deploy-site.yml` runs on:
+1. **`push` to `main`:** deploys site code or styling updates.
+2. **`workflow_dispatch`:** manual rebuild.
+
+Skill releases need no trigger: the page loads the catalog at view time.
 
 ## Security & Permissions
 
