@@ -2,6 +2,7 @@ export interface AgentSkill {
   slug: string;
   name: string;
   summary: string;
+  description: string;
   useWhen: string;
   digest: string;
   artifactUrl: string;
@@ -13,6 +14,7 @@ export interface AgentSkill {
 interface CatalogEntry {
   name: string;
   description: string;
+  shortDescription?: string;
   url: string;
   digest: string;
   markdownUrl: string;
@@ -40,6 +42,8 @@ export async function loadSkills(): Promise<AgentSkill[]> {
     slug: entry.name,
     name: entry.name,
     ...splitDescription(entry.description),
+    description: entry.description,
+    ...(entry.shortDescription && { summary: entry.shortDescription }),
     digest: entry.digest,
     artifactUrl: entry.url,
     installCmd: `npx skills add ${SOURCE} --skill ${entry.name}`,

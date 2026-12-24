@@ -33,7 +33,7 @@
         skill.name.toLowerCase().includes(q) ||
         skill.slug.toLowerCase().includes(q) ||
         skill.summary.toLowerCase().includes(q) ||
-        skill.useWhen.toLowerCase().includes(q)
+        skill.description.toLowerCase().includes(q)
       );
     })
   );
@@ -170,7 +170,7 @@
     </div>
     <div class="modal-body">
       {@render terminal(skill.installCmd, 'inspector')}
-      {#if skill.useWhen}<p><strong>Use when</strong> / {skill.useWhen}</p>{/if}
+      {#if skill.useWhen}<p><strong>Use when</strong> / {skill.useWhen}</p>{:else}<p>{skill.description}</p>{/if}
       <div class="modal-meta-grid mono">
         <a href={skill.githubUrl} target="_blank" rel="noreferrer">Source ↗</a>
         <a href={skill.artifactUrl} target="_blank" rel="noreferrer">Release artifact ↗</a>
