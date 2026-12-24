@@ -1,11 +1,11 @@
 <script lang="ts">
   import archivist from "$lib/archivist.png";
   import MarkdownIt from "markdown-it";
-  import { onDestroy } from 'svelte';
-  import skillsData from '$lib/data/skills.json';
-  import type { AgentSkill } from '../../scripts/sync-from-discovery';
+  import { onDestroy, onMount } from 'svelte';
+  import { loadSkills, type AgentSkill } from '$lib/catalog';
 
-  const skills: AgentSkill[] = skillsData;
+  let skills = $state<AgentSkill[]>([]);
+  let status = $state<'loading' | 'ready' | 'failed'>('loading');
   let searchQuery = $state('');
   let copiedId = $state<string | null>(null);
   let selectedSkill = $state<AgentSkill | null>(null);
@@ -17,7 +17,7 @@
     'crisp-and-lucid': 'Writing'
   };
   const topic = (skill: AgentSkill) => topics[skill.slug] ?? 'Other';
-  const categories = ['All', ...new Set(skills.map(topic))];
+  let categories = $derived(['All', ...new Set(skills.map(topic))]);
   let category = $state('All');
   let search: HTMLInputElement;
   let timer: ReturnType<typeof setTimeout>;
@@ -37,6 +37,16 @@
       );
     })
   );
+
+  onMount(async () => {
+    try {
+      skills = await loadSkills();
+      status = 'ready';
+    } catch (error) {
+      console.error(error);
+      status = 'failed';
+    }
+  });
 
   onDestroy(() => clearTimeout(timer));
 
@@ -133,7 +143,13 @@
         {@render copy(skill.installCmd, skill.slug)}
       </article>
     {:else}
-      <p class="empty">No matching skills. <button class="tab-btn" onclick={() => { searchQuery = ''; category = 'All'; }}>Clear filters</button></p>
+      {#if status === 'loading'}
+        <p class="empty" role="status">Loading skills…</p>
+      {:else if status === 'failed'}
+        <p class="empty" role="status">Catalog unavailable. See <a href="https://github.com/johnbuhay/agent-skills">agent-skills on GitHub</a>.</p>
+      {:else}
+        <p class="empty">No matching skills. <button class="tab-btn" onclick={() => { searchQuery = ''; category = 'All'; }}>Clear filters</button></p>
+      {/if}
     {/each}
   </div>
 </main>

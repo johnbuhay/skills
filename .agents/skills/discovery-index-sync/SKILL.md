@@ -1,43 +1,34 @@
 ---
 name: Discovery Index Sync
-description: Fetch, parse, and normalize Agent Skills Discovery Index (v0.2.0) JSON and release markdown artifacts into src/lib/data/skills.json. Use when modifying scripts/sync-from-discovery.ts, changing upstream discovery URLs, or parsing new SKILL.md metadata fields.
+description: Load and normalize the skill catalog that johnbuhay/agent-skills publishes. Use when modifying src/lib/catalog.ts, changing the catalog URL or shape, or parsing new SKILL.md metadata fields.
 ---
 
 # Discovery Index Sync
 
-Keep the build-time data pipeline in `scripts/sync-from-discovery.ts` aligned with the Agent Skills Discovery standard (`https://schemas.agentskills.io/discovery/0.2.0/schema.json`) published by `johnbuhay/agent-skills`.
+Keep `src/lib/catalog.ts` aligned with `scripts/build-discovery-index.mjs` in `johnbuhay/agent-skills`, which writes `catalog.json`.
 
 ## Upstream Data Contract
 
-`index.json` follows this structure:
 ```json
 {
-  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
   "skills": [
     {
       "name": "skill-slug",
       "description": "Concise summary. Use when trigger conditions apply.",
       "type": "skill-md",
       "url": "https://github.com/johnbuhay/agent-skills/releases/download/<tag>/<skill-slug>.md",
-      "digest": "sha256:..."
+      "digest": "sha256:...",
+      "markdown": "---\nname: skill-slug\n..."
     }
   ]
 }
 ```
 
-## Pipeline Rules
+`url` is a `.tar.gz` when `type` is `archive`. `digest` covers that release file, and `markdown` is always the skill's `SKILL.md`.
 
-1. **Resolution Priority for `index.json`:**
-   - Use `process.env.DISCOVERY_INDEX_URL` if provided (used by `repository_dispatch` and `workflow_dispatch` runs).
-   - Fall back to `https://github.com/johnbuhay/agent-skills/releases/latest/download/index.json`.
-   - Note: In `johnbuhay/agent-skills`, ensure the release workflow either updates a `latest` release or passes the exact tag URL via `client_payload.index_url` if releases use commit-SHA tags (`agent-skills-<sha>`).
-2. **Description Splitting:**
-   - Discovery descriptions combine a summary sentence and a `"Use when ..."` sentence.
-   - Split on `/^(.*?)\s*Use when\s+(.+)$/i` to populate `summary` and capitalize the leading character of `useWhen` for dedicated UI callouts.
-3. **Frontmatter & Markdown Extraction:**
-   - Parse each fetched `.md` artifact with `gray-matter`.
-   - Prefer `data.name` from YAML frontmatter for the human-readable title; fall back to title-casing `entry.name`.
-   - Store trimmed markdown body in `rawMarkdown` for the `SKILL.md` inspector modal.
-4. **Output Determinism:**
-   - Write formatted JSON (`JSON.stringify(skills, null, 2)`) to `src/lib/data/skills.json`.
-   - Keep `src/lib/data/skills.json` gitignored or regenerated cleanly during `npm run dev` and `npm run build`.
+## Rules
+
+1. **Read `catalog.json`, not release assets.** GitHub release downloads send no CORS headers, so a browser cannot read them.
+2. **Description splitting:** split on `/^(.*?)\s*Use when\s+(.+)$/i` into `summary` and `useWhen`, capitalizing `useWhen`.
+3. **Frontmatter:** strip it from `markdown` before rendering. Keep `markdown-it` with `html: false`.
+4. **Failure:** the page must show a message if the catalog cannot be loaded.

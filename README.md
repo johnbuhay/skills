@@ -2,6 +2,12 @@
 
 A static SvelteKit directory showcasing reusable AI agent skills from [`johnbuhay/agent-skills`](https://github.com/johnbuhay/agent-skills).
 
+## How skills reach the site
+
+The page loads `https://johnbuhay.github.io/agent-skills/catalog.json` in the browser. `agent-skills`
+publishes that file with each release, so a new release appears without rebuilding this site
+(GitHub Pages may cache it for about 10 minutes).
+
 ## Local Development
 
 ```bash
@@ -9,22 +15,8 @@ npm install
 npm run dev
 ```
 
-By default, `npm run sync:skills` pulls `https://github.com/johnbuhay/agent-skills/releases/latest/download/index.json` and each skill's immutable `.md` release artifact. To target a specific release tag locally:
+The dev server proxies `/agent-skills/` to the published catalog.
 
-```bash
-DISCOVERY_INDEX_URL="https://github.com/johnbuhay/agent-skills/releases/download/<TAG>/index.json" npm run dev
-```
+## Deploy
 
-## Cross-Repo Auto-Deploy (`repository_dispatch`)
-
-In `johnbuhay/agent-skills`, you can trigger an immediate rebuild of this site right after publishing a GitHub release by adding a step to your release workflow:
-
-```yaml
-- name: Trigger johnbuhay/skills rebuild
-  uses: peter-evans/repository-dispatch@v3
-  with:
-    token: ${{ secrets.SKILLS_SITE_DISPATCH_TOKEN }}
-    repository: johnbuhay/skills
-    event-type: skills-released
-    client-payload: '{"index_url": "https://github.com/johnbuhay/agent-skills/releases/download/${{ steps.release.outputs.tag }}/index.json"}'
-```
+Pushes to `main` build and deploy the site. **Deploy Skills Directory to GitHub Pages** can also be run by hand.
