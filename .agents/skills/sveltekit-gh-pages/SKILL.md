@@ -1,5 +1,5 @@
 ---
-name: SvelteKit GitHub Pages
+name: sveltekit-gh-pages
 description: Configure static SvelteKit prerendering, subpath routing, and GitHub Actions deployments to GitHub Pages. Use when editing svelte.config.js, +layout.ts, or .github/workflows/deploy-site.yml.
 ---
 
