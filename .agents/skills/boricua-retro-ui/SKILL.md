@@ -1,5 +1,5 @@
 ---
-name: Boricua Retro UI
+name: boricua-retro-ui
 description: Maintain the Puerto Rican retro-futurism visual system, typography, and automatic/manual light-dark theme switching in src/app.css and Svelte components. Use when styling UI components, adjusting color tokens, updating fonts, or modifying responsive layouts.
 ---
 
