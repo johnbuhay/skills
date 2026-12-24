@@ -3,6 +3,7 @@ export interface AgentSkill {
   name: string;
   summary: string;
   description: string;
+  category: string;
   useWhen: string;
   digest: string;
   artifactUrl: string;
@@ -15,6 +16,7 @@ interface CatalogEntry {
   name: string;
   description: string;
   shortDescription?: string;
+  category?: string;
   url: string;
   digest: string;
   markdownUrl: string;
@@ -43,6 +45,7 @@ export async function loadSkills(): Promise<AgentSkill[]> {
     name: entry.name,
     ...splitDescription(entry.description),
     description: entry.description,
+    category: entry.category || 'Other',
     ...(entry.shortDescription && { summary: entry.shortDescription }),
     digest: entry.digest,
     artifactUrl: entry.url,
