@@ -12,12 +12,7 @@
 
   const markdown = new MarkdownIt({ html: false });
   const install = 'npx skills add johnbuhay/agent-skills';
-  const topics: Record<string, string> = {
-    'api-and-rfc-design': 'Engineering',
-    'crisp-and-lucid': 'Writing'
-  };
-  const topic = (skill: AgentSkill) => topics[skill.slug] ?? 'Other';
-  let categories = $derived(['All', ...new Set(skills.map(topic))]);
+  let categories = $derived(['All', ...new Set(skills.map((skill) => skill.category))]);
   let category = $state('All');
   let search: HTMLInputElement;
   let timer: ReturnType<typeof setTimeout>;
@@ -27,7 +22,7 @@
 
   let filteredSkills = $derived(
     skills.filter((skill) => {
-      if (category !== 'All' && topic(skill) !== category) return false;
+      if (category !== 'All' && skill.category !== category) return false;
       const q = searchQuery.trim().toLowerCase();
       return (
         skill.name.toLowerCase().includes(q) ||
@@ -139,7 +134,7 @@
           <button class="skill-name" aria-haspopup="dialog" onclick={() => (selectedSkill = skill)}>{skill.name}</button>
           <p class="skill-desc">{skill.summary}</p>
         </div>
-        <div class="hide-mobile"><span class="badge-tag mono">{topic(skill)}</span></div>
+        <div class="hide-mobile"><span class="badge-tag mono">{skill.category}</span></div>
         {@render copy(skill.installCmd, skill.slug)}
       </article>
     {:else}
