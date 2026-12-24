@@ -6,7 +6,8 @@ A static SvelteKit directory showcasing reusable AI agent skills from [`johnbuha
 
 The page loads `https://johnbuhay.github.io/agent-skills/catalog.json` in the browser. `agent-skills`
 publishes that file with each release, so a new release appears without rebuilding this site
-(GitHub Pages may cache it for about 10 minutes).
+(GitHub Pages may cache it for about 10 minutes). A skill's `SKILL.md` is fetched from
+`raw.githubusercontent.com` only when the skill is opened, using the commit-pinned link in the catalog.
 
 ## Local Development
 

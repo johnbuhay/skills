@@ -2,7 +2,7 @@
   import archivist from "$lib/archivist.png";
   import MarkdownIt from "markdown-it";
   import { onDestroy, onMount } from 'svelte';
-  import { loadSkills, type AgentSkill } from '$lib/catalog';
+  import { loadMarkdown, loadSkills, type AgentSkill } from '$lib/catalog';
 
   let skills = $state<AgentSkill[]>([]);
   let status = $state<'loading' | 'ready' | 'failed'>('loading');
@@ -181,7 +181,15 @@
           <div class="file-tree-header">Files</div>
           <div class="file-item active-file">└ SKILL.md</div>
         </div>
-        <div class="markdown-preview">{@html markdown.render(skill.rawMarkdown)}</div>
+        <div class="markdown-preview">
+          {#await loadMarkdown(skill.markdownUrl)}
+            <p role="status">Loading SKILL.md…</p>
+          {:then source}
+            {@html markdown.render(source)}
+          {:catch}
+            <p role="status">SKILL.md unavailable. <a href={skill.githubUrl} target="_blank" rel="noreferrer">View it on GitHub</a>.</p>
+          {/await}
+        </div>
       </div>
     </div>
   </dialog>

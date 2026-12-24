@@ -18,17 +18,17 @@ Keep `src/lib/catalog.ts` aligned with `scripts/build-discovery-index.mjs` in `j
       "type": "skill-md",
       "url": "https://github.com/johnbuhay/agent-skills/releases/download/<tag>/<skill-slug>.md",
       "digest": "sha256:...",
-      "markdown": "---\nname: skill-slug\n..."
+      "markdownUrl": "https://raw.githubusercontent.com/johnbuhay/agent-skills/<commit-sha>/skills/<skill-slug>/SKILL.md"
     }
   ]
 }
 ```
 
-`url` is a `.tar.gz` when `type` is `archive`. `digest` covers that release file, and `markdown` is always the skill's `SKILL.md`.
+`url` is a `.tar.gz` when `type` is `archive`. `digest` covers that release file, and `markdownUrl` is always the skill's `SKILL.md`, pinned to the release commit.
 
 ## Rules
 
 1. **Read `catalog.json`, not release assets.** GitHub release downloads send no CORS headers, so a browser cannot read them.
 2. **Description splitting:** split on `/^(.*?)\s*Use when\s+(.+)$/i` into `summary` and `useWhen`, capitalizing `useWhen`.
-3. **Frontmatter:** strip it from `markdown` before rendering. Keep `markdown-it` with `html: false`.
+3. **Markdown:** fetch `markdownUrl` only when a skill is opened, and strip its frontmatter before rendering. Keep `markdown-it` with `html: false`.
 4. **Failure:** the page must show a message if the catalog cannot be loaded.

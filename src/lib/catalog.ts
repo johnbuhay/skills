@@ -6,7 +6,7 @@ export interface AgentSkill {
   digest: string;
   artifactUrl: string;
   installCmd: string;
-  rawMarkdown: string;
+  markdownUrl: string;
   githubUrl: string;
 }
 
@@ -15,7 +15,7 @@ interface CatalogEntry {
   description: string;
   url: string;
   digest: string;
-  markdown: string;
+  markdownUrl: string;
 }
 
 const SOURCE = 'johnbuhay/agent-skills';
@@ -43,7 +43,24 @@ export async function loadSkills(): Promise<AgentSkill[]> {
     digest: entry.digest,
     artifactUrl: entry.url,
     installCmd: `npx skills add ${SOURCE} --skill ${entry.name}`,
-    rawMarkdown: entry.markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim(),
+    markdownUrl: entry.markdownUrl,
     githubUrl: `https://github.com/${SOURCE}/tree/main/skills/${entry.name}`
   }));
+}
+
+const markdownCache = new Map<string, Promise<string>>();
+
+// Fetched when a skill is opened, so the catalog stays small as skills are added.
+export function loadMarkdown(url: string): Promise<string> {
+  let markdown = markdownCache.get(url);
+  if (!markdown) {
+    markdown = fetch(url).then(async (response) => {
+      if (!response.ok) throw new Error(`Failed to fetch ${url} (${response.status})`);
+      return (await response.text()).replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim();
+    });
+    // Forget failures so that reopening the skill tries again.
+    markdown.catch(() => markdownCache.delete(url));
+    markdownCache.set(url, markdown);
+  }
+  return markdown;
 }
